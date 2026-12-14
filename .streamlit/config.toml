@@ -1,0 +1,10 @@
+# Premium AI-SaaS theme: sophisticated indigo primary, soft off-white base.
+[theme]
+primaryColor = "#4f46e5"
+backgroundColor = "#f8fafc"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#1e293b"
+font = "sans serif"
+
+[server]
+maxUploadSize = 15

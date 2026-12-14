@@ -1,0 +1,26 @@
+# StudyMate — multimodal RAG study assistant (Python 3.11/3.12)
+
+# LLM + embeddings + vision via NVIDIA NIM (OpenAI-compatible cloud endpoint)
+openai>=1.0
+
+# RAG: local vector store + PDF reading
+chromadb>=0.5
+pypdf>=4.0
+
+# Orchestration (LangGraph router)
+langgraph>=0.2
+langchain-core>=0.2
+
+# Images (handwritten notes)
+pillow>=10.0
+
+# Dashboard
+streamlit>=1.28
+
+# Env + HTTP
+python-dotenv>=1.0
+requests>=2.31
+
+# Tests
+pytest>=7.4
+pytest-mock>=3.11

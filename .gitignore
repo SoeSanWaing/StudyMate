@@ -1,0 +1,19 @@
+# Environments
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Logs
+*.log
+
+# NOTE: chroma_store/ is intentionally NOT ignored (Option A: we commit the
+# prebuilt index so the deployed app loads instantly). If you ever want to
+# exclude it, uncomment the next line.
+# chroma_store/
+
+# User uploads at runtime (not part of the repo)
+uploads/
