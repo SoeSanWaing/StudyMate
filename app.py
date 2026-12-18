@@ -27,7 +27,7 @@ if _ROOT not in sys.path:
 
 import config
 from graph.build import make_router
-from ingest.index import VectorStore
+from ingest.index import make_vectorstore
 from ingest.loader import load_pdf
 from modes import detect_modes, friendly_error
 from nvidia_client import NvidiaClient
@@ -139,9 +139,9 @@ def get_client() -> NvidiaClient:
 
 
 @st.cache_resource(show_spinner="Loading your lecture library…")
-def get_store() -> VectorStore:
+def get_store():
     client = get_client()
-    store = VectorStore(embedder=client)
+    store = make_vectorstore(client)
     if store.count() == 0 and client.available():
         try:
             store.build_from_dir(config.DATA_DIR)

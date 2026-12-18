@@ -17,3 +17,7 @@ __pycache__/
 
 # User uploads at runtime (not part of the repo)
 uploads/
+
+
+chroma_store/
+data/slides/

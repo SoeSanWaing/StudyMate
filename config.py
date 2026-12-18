@@ -91,6 +91,26 @@ DATA_DIR = _PROJECT_ROOT / "data" / "slides"
 CHROMA_DIR = Path(_get("CHROMA_DIR", str(_PROJECT_ROOT / "chroma_store")))
 COLLECTION_NAME = _get("COLLECTION_NAME", "studymate")
 
+# ---------------------------------------------------------------------------
+# Vector backend: "pinecone" (hosted, private — keeps content out of the repo)
+# or "chroma" (local file store). Defaults to Pinecone when a key is present,
+# else falls back to local Chroma so tests/dev still work offline.
+# ---------------------------------------------------------------------------
+PINECONE_API_KEY: Optional[str] = _get("PINECONE_API_KEY")
+PINECONE_INDEX = _get("PINECONE_INDEX", "studymate")
+# Integrated-embedding index: Pinecone embeds text server-side with its hosted
+# model (e.g. llama-text-embed-v2), so we don't set a dimension here. A
+# non-empty namespace is REQUIRED by the integrated records API.
+PINECONE_NAMESPACE = _get("PINECONE_NAMESPACE", "slides")
+
+_backend = _get("VECTOR_BACKEND")  # explicit override if set
+if _backend:
+    VECTOR_BACKEND = str(_backend).strip().lower()
+elif PINECONE_API_KEY:
+    VECTOR_BACKEND = "pinecone"
+else:
+    VECTOR_BACKEND = "chroma"
+
 # Uploads kept small so the free tier stays responsive.
 MAX_UPLOAD_MB = int(_get("MAX_UPLOAD_MB", "10"))
 MAX_IMAGE_PX = int(_get("MAX_IMAGE_PX", "1024"))     # longest side, resized down

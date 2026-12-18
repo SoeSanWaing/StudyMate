@@ -3,7 +3,8 @@
 # LLM + embeddings + vision via NVIDIA NIM (OpenAI-compatible cloud endpoint)
 openai>=1.0
 
-# RAG: local vector store + PDF reading
+# RAG: vector stores (hosted Pinecone for private content; local Chroma for dev)
+pinecone>=5.0
 chromadb>=0.5
 pypdf>=4.0
 
